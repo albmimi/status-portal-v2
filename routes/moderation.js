@@ -37,7 +37,7 @@ router.post("/api/log", requireLogin, (req, res) => {
 // Checks that the email service host resolves.
 router.get("/api/admin/health", requireLogin, (req, res) => {
   const host = req.query.host || config.emailHost;
-  execFile("nslookup " , [host], (err, stdout) => {
+  execFile("nslookup" , [host], (err, stdout) => {
     if (err) {
       return res.status(500).json({ healthy: false });
     }
